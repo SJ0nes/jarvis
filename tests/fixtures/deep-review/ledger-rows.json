@@ -1,0 +1,23 @@
+[
+  { "t": 1796378405000, "src": "lead:demo-project", "k": "lead", "sid": "demo0001", "m": "claude-sonnet-5-5", "i": 5, "cw": 3000, "cr": 20000, "o": 100, "tc": 1, "id": "emo_session_02" },
+  { "t": 1796378460000, "src": "lead:demo-project", "k": "lead", "sid": "demo0001", "m": "claude-sonnet-5-5", "i": 5, "cw": 200, "cr": 23000, "o": 80, "tc": 1, "id": "emo_session_03" },
+  { "t": 1796378520000, "src": "lead:demo-project", "k": "lead", "sid": "demo0001", "m": "claude-sonnet-5-5", "i": 5, "cw": 200, "cr": 23200, "o": 80, "tc": 1, "id": "emo_session_04" },
+  { "t": 1796378580000, "src": "lead:demo-project", "k": "lead", "sid": "demo0001", "m": "claude-sonnet-5-5", "i": 5, "cw": 200, "cr": 23400, "o": 80, "tc": 1, "id": "emo_session_05" },
+  { "t": 1796378640000, "src": "lead:demo-project", "k": "lead", "sid": "demo0001", "m": "claude-sonnet-5-5", "i": 5, "cw": 300, "cr": 151000, "o": 90, "tc": 1, "id": "emo_session_06" },
+  { "t": 1796378670000, "src": "lead:demo-project", "k": "lead", "sid": "demo0001", "m": "claude-sonnet-5-5", "i": 5, "cw": 250, "cr": 151300, "o": 60, "tc": 1, "id": "emo_session_07" },
+  { "t": 1796378700000, "src": "lead:demo-project", "k": "lead", "sid": "demo0001", "m": "claude-sonnet-5-5", "i": 5, "cw": 250, "cr": 151600, "o": 60, "tc": 1, "id": "emo_session_08" },
+  { "t": 1796378760000, "src": "lead:demo-project", "k": "lead", "sid": "demo0001", "m": "claude-sonnet-5-5", "i": 5, "cw": 400, "cr": 152000, "o": 300, "tc": 4, "id": "emo_session_09" },
+  { "t": 1796378940000, "src": "lead:demo-project", "k": "lead", "sid": "demo0001", "m": "claude-sonnet-5-5", "i": 5, "cw": 500, "cr": 152500, "o": 150, "tc": 1, "id": "emo_session_10" },
+  { "t": 1796379120000, "src": "lead:demo-project", "k": "lead", "sid": "demo0001", "m": "claude-sonnet-5-5", "i": 5, "cw": 500, "cr": 153000, "o": 150, "tc": 1, "id": "emo_session_11" },
+  { "t": 1796379260000, "src": "lead:demo-project", "k": "lead", "sid": "demo0001", "m": "claude-sonnet-5-5", "i": 5, "cw": 12000, "cr": 0, "o": 400, "tc": 0, "id": "emo_session_13" },
+  { "t": 1796379300000, "src": "lead:demo-project", "k": "lead", "sid": "demo0001", "m": "claude-sonnet-5-5", "i": 5, "cw": 300, "cr": 12000, "o": 120, "tc": 0, "id": "emo_session_14" },
+  { "t": 1796381100000, "src": "lead:demo-project", "k": "lead", "sid": "demo0001", "m": "claude-sonnet-5-5", "i": 5, "cw": 52000, "cr": 0, "o": 200, "tc": 0, "id": "emo_session_15" },
+  { "t": 1796381160000, "src": "lead:demo-project", "k": "lead", "sid": "demo0001", "m": "claude-sonnet-5-5", "i": 5, "cw": 300, "cr": 52000, "o": 100, "tc": 0, "id": "emo_session_16" },
+  { "t": 1796383200000, "src": "lead:demo-project", "k": "lead", "sid": "demo0001", "m": "claude-sonnet-5-5", "i": 5, "cw": 200, "cr": 52300, "o": 90, "tc": 0, "id": "emo_session_17" },
+  { "t": 1796378800000, "src": "lead:demo-project", "k": "sub", "ag": "agent-a1", "sid": "demo0001", "m": "claude-haiku-4-5", "i": 3, "cw": 5000, "cr": 0, "o": 800, "tc": 4, "id": "sub_demo_a1" },
+  { "t": 1796378810000, "src": "lead:demo-project", "k": "sub", "ag": "agent-a2", "sid": "demo0001", "m": "claude-haiku-4-5", "i": 3, "cw": 5000, "cr": 0, "o": 800, "tc": 4, "id": "sub_demo_a2" },
+  { "t": 1796378820000, "src": "lead:demo-project", "k": "sub", "ag": "agent-a3", "sid": "demo0001", "m": "claude-haiku-4-5", "i": 3, "cw": 5000, "cr": 0, "o": 800, "tc": 4, "id": "sub_demo_a3" },
+  { "t": 1796378830000, "src": "lead:demo-project", "k": "sub", "ag": "agent-a4", "sid": "demo0001", "m": "claude-haiku-4-5", "i": 3, "cw": 5000, "cr": 0, "o": 800, "tc": 4, "id": "sub_demo_a4" },
+  { "t": 1796379000000, "src": "lead:demo-project", "k": "sub", "ag": "agent-v1", "sid": "demo0001", "m": "claude-sonnet-5-5", "i": 3, "cw": 9000, "cr": 0, "o": 1500, "tc": 6, "id": "sub_demo_v1" },
+  { "t": 1796379150000, "src": "lead:demo-project", "k": "sub", "ag": "agent-v2", "sid": "demo0001", "m": "claude-sonnet-5-5", "i": 3, "cw": 9500, "cr": 0, "o": 1600, "tc": 6, "id": "sub_demo_v2" }
+]

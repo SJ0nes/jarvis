@@ -1,0 +1,5 @@
+{"at":1796378610000,"lead":"lead-demo-project","session":"demo0001","tool":"Bash","key":"k-push-origin","reason":"git push needs approval","what":"git push origin main","input":{"command":"git push origin main"}}
+not a json line
+{"at":1796378700000,"lead":"lead-other","session":"other001","tool":"Bash","key":"k-other","reason":"needs approval","what":"npm publish"}
+{"at":1796378770000,"lead":"lead-demo-project","session":"demo0001","tool":"Bash","key":"k-echo","reason":"needs approval","what":"echo \"hi\" > C:/work/demo-project/out.txt"}
+{"at":1796379030000,"lead":"lead-demo-project","session":"demo0001","tool":"Bash","key":"k-push-origin","reason":"git push needs approval","what":"git push origin main","input":{"command":"git push origin main"}}

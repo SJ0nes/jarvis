@@ -1,0 +1,10 @@
+{"at":"2026-11-30T14:19:26.158Z","lead":"lead-beta","project":"Beta","taskId":"lead-beta-1796048366119","kind":"goal-queued","via":"start"}
+{"at":"2026-11-30T14:19:26.447Z","kind":"lead-state","lead":"lead-beta","project":"Beta","taskId":"lead-beta-1796048366119","state":"idle","why":"starting"}
+{"at":"2026-11-30T14:19:27.454Z","kind":"lead-state","lead":"lead-beta","project":"Beta","taskId":"lead-beta-1796048366119","state":"idle","why":"task open"}
+{"at":"2026-11-30T14:19:29.137Z","kind":"lead-state","lead":"lead-beta","project":"Beta","taskId":"lead-beta-1796048366119","state":"working","why":""}
+{"at":"2026-11-30T14:19:30.516Z","lead":"lead-beta","project":"Beta","taskId":"lead-beta-1796048366119","kind":"goal-sent","via":"start"}
+{"at":"2026-11-30T14:19:33.521Z","kind":"lead-state","lead":"lead-beta","project":"Beta","taskId":"lead-beta-1796048366119","state":"idle","why":"task open"}
+{"at":"2026-11-30T14:19:35.036Z","kind":"report","report":"01df4484","lead":"lead-beta","project":"Beta","taskId":"lead-beta-1796048366119"}
+{"at":"2026-11-30T14:19:43.647Z","kind":"lead-state","lead":"lead-beta","project":"Beta","taskId":null,"state":"idle","why":"finished"}
+{"at":"2026-11-30T14:19:45.378Z","kind":"report-delivered","report":"01df4484","channel":"desk","lead":"lead-beta","project":"Beta","taskId":"lead-beta-1796048366119"}
+{"at":"2026-11-30T14:20:43.666Z","kind":"lead-state","lead":"lead-beta","project":"Beta","taskId":null,"state":"exited","why":""}

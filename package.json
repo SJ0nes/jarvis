@@ -1,0 +1,53 @@
+{
+  "name": "jarvis",
+  "version": "0.1.0",
+  "description": "A director for your Claude Code projects",
+  "main": "out/main/index.js",
+  "private": true,
+  "license": "MIT",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=24.2.0"
+  },
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "dist": "npm run build && electron-builder --win --x64 --publish never",
+    "rebuild-app": "node scripts/rebuild.ts",
+    "start": "electron-vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --test-force-exit tests/*.test.ts",
+    "lint": "oxlint",
+    "export-public": "node scripts/export-public.mjs",
+    "check": "npm run typecheck && npm run lint && npm test && node scripts/check-personal.mjs"
+  },
+  "dependencies": {
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@fontsource/space-grotesk": "^5.3.0",
+    "@modelcontextprotocol/sdk": "^1.32.0",
+    "koffi": "^3.3.2",
+    "node-pty": "1.1.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.4",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "electron": "^44.5.1",
+    "electron-builder": "26.18.0",
+    "electron-vite": "^5.0.0",
+    "oxlint": "1.86.0",
+    "playwright-core": "^1.65.1",
+    "typescript": "^7.0.2",
+    "vite": "^7.3.6"
+  },
+  "allowScripts": {
+    "esbuild@0.25.12": true,
+    "esbuild@0.28.2": true,
+    "koffi@3.3.8": true,
+    "node-pty@1.1.0": true
+  }
+}

@@ -1,0 +1,12 @@
+#!/bin/sh
+# Refuses a commit that would put a credential into git history (see .claude/hooks/check_secrets.py).
+# Git runs this on the real staged content, however the commit was started.
+hook=".claude/hooks/check_secrets.py"
+if command -v py >/dev/null 2>&1; then
+  py -3 "$hook" --staged
+elif command -v python3 >/dev/null 2>&1; then
+  python3 "$hook" --staged
+else
+  echo "pre-commit: Python 3 is needed to check this commit for credentials." >&2
+  exit 1
+fi

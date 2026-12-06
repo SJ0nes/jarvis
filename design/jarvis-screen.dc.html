@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jarvis</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#05060c}
+a{color:#7dd3fc}a:hover{color:#bae6fd}
+.jv{position:relative;overflow:hidden;box-sizing:border-box;font-family:'Space Grotesk',system-ui,sans-serif;color:#e2e8f0;background:radial-gradient(ellipse at 50% 46%,#141428 0%,#08081a 48%,#030308 100%)}
+.root-desktop{min-height:100vh}
+.root-phone{width:390px;height:844px}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+.ibtn{position:relative;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid transparent;background:transparent;color:#9fb3cf;cursor:pointer;transition:color .2s,background .2s,border-color .2s}
+.ibtn:hover{color:#e0f2fe;background:rgba(125,211,252,.08);border-color:rgba(125,211,252,.18)}
+.ibtn:focus-visible,.orb-btn:focus-visible,.pill-input:focus-visible,.sbtn:focus-visible,.row-btn:focus-visible{outline:2px solid #7dd3fc;outline-offset:3px}
+.ibtn-on{color:#fde68a;background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.4)}
+.badge{position:absolute;top:4px;right:4px;min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:8px;background:#fbbf24;color:#1a1204;font:600 10px/16px 'JetBrains Mono',monospace;text-align:center}
+.orb-btn{display:block;padding:0;border:0;background:transparent;border-radius:50%;cursor:pointer}
+.orb-desktop{width:min(560px,64vh);height:min(560px,64vh)}
+.orb-phone{width:330px;height:330px}
+.orb-canvas{display:block;width:100%;height:100%}
+.line{font-weight:300;text-align:center;color:#dbe7f7;transition:opacity .4s}
+.line-desktop{font-size:22px;line-height:1.5;max-width:640px;min-height:66px}
+.line-phone{font-size:18px;line-height:1.45;max-width:320px;min-height:78px}
+.state{font:500 11px 'JetBrains Mono',monospace;letter-spacing:.32em;color:#7d8fb0}
+.dock{display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:rgba(15,18,36,.6);border:1px solid rgba(148,197,255,.12);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.pill-input{flex:1;min-width:0;height:44px;border:0;background:transparent;color:#e2e8f0;font:400 15px 'Space Grotesk',system-ui,sans-serif;padding:0 14px;border-radius:999px}
+.pill-input::placeholder{color:#7d8fb0}
+.pill-input:disabled{opacity:.5}
+.mic{width:52px;height:52px;border-radius:50%;border:1px solid rgba(125,211,252,.35);background:rgba(56,189,248,.14);color:#e0f2fe;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.mic-big{width:72px;height:72px}
+.mic:disabled{opacity:.4;cursor:default}
+.mic-on{background:rgba(251,191,36,.2);border-color:rgba(251,191,36,.7);color:#fde68a;box-shadow:0 0 24px rgba(251,191,36,.35)}
+.scrim{position:absolute;inset:0;background:rgba(3,3,10,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;z-index:5}
+.scrim-desktop{align-items:center;justify-content:center;padding:24px}
+.scrim-phone{align-items:flex-end;justify-content:center}
+.sheet{box-sizing:border-box;display:flex;flex-direction:column;gap:14px;background:rgba(14,16,34,.86);border:1px solid rgba(148,197,255,.14);box-shadow:0 30px 80px rgba(0,0,0,.55);overflow-y:auto}
+.sheet-desktop{width:min(540px,100%);max-height:80vh;border-radius:20px;padding:24px}
+.sheet-phone{width:100%;max-height:78%;border-radius:22px 22px 0 0;padding:18px 18px 28px}
+.sheet h2{margin:0;font-size:20px;font-weight:500;flex:1}
+.lbl{font:500 11px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#8fa3bf}
+.card{border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(148,197,255,.1);padding:14px}
+.row-btn{width:100%;display:flex;align-items:center;gap:12px;text-align:left;min-height:56px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(148,197,255,.1);color:#e2e8f0;cursor:pointer;font:inherit}
+.row-btn:hover{background:rgba(125,211,252,.07)}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+.st-working{background:#38bdf8;box-shadow:0 0 8px #38bdf8}
+.st-waiting{background:#fbbf24;box-shadow:0 0 8px #fbbf24}
+.st-done{background:#4ade80}
+.st-idle{background:#64748b}
+.st-off{background:#334155}
+.sbtn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid rgba(125,211,252,.3);background:rgba(56,189,248,.1);color:#e0f2fe;font:500 14px 'Space Grotesk',system-ui,sans-serif;cursor:pointer}
+.sbtn:hover{background:rgba(56,189,248,.18)}
+.sbtn-primary{background:#7dd3fc;border-color:#7dd3fc;color:#04121c}
+.sbtn-primary:hover{background:#bae6fd}
+.sbtn-quiet{background:transparent;border-color:rgba(148,163,184,.28);color:#cbd5e1}
+.field{width:100%;box-sizing:border-box;height:44px;padding:0 14px;border-radius:12px;border:1px solid rgba(148,163,184,.25);background:rgba(2,4,12,.55);color:#e2e8f0;font:400 15px 'Space Grotesk',system-ui,sans-serif}
+.field::placeholder{color:#7d8fb0}
+.field:focus-visible{outline:2px solid #7dd3fc;outline-offset:2px}
+.bar{height:6px;border-radius:3px;background:rgba(148,163,184,.16)}
+.toast{position:absolute;left:50%;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:999px;background:rgba(30,24,8,.75);border:1px solid rgba(251,191,36,.45);color:#fde68a;font:500 13px 'Space Grotesk',system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.fade-in{animation:fadeIn .35s ease-out}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fade-in{animation:none}}
+</style>
+</helmet>
+<div class="jv root-{{layout}}" style="display: flex; flex-direction: column">
+
+  <header style="position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; padding: {{headerPad}}">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <span style="font-size: 15px; font-weight: 500; letter-spacing: .5em; color: #c7d7ee">JARVIS</span>
+      <span class="dot {{remoteDot}}" aria-hidden="true"></span>
+      <span class="mono" style="font-size: 11px; color: #7d8fb0">{{remoteShort}}</span>
+    </div>
+    <nav aria-label="Jarvis panels" style="display: flex; align-items: center; gap: 2px">
+      <button class="ibtn" onClick="{{ openSessions }}" aria-label="Sessions">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"></rect><rect x="14" y="4" width="6" height="6" rx="1.5"></rect><rect x="4" y="14" width="6" height="6" rx="1.5"></rect><rect x="14" y="14" width="6" height="6" rx="1.5"></rect></svg>
+      </button>
+      <button class="ibtn" onClick="{{ openWaiting }}" aria-label="{{waitingAria}}">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5a2 2 0 0 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3H4a4 4 0 0 0 2-3v-3a7 7 0 0 1 4-6"></path><path d="M9 17v1a3 3 0 0 0 6 0v-1"></path></svg>
+        <sc-if value="{{ hasWaiting }}" hint-placeholder-val="{{ false }}"><span class="badge">{{waitingCount}}</span></sc-if>
+      </button>
+      <button class="ibtn" onClick="{{ openLimits }}" aria-label="Plan limits">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.6 18.4a9 9 0 1 1 12.8 0"></path><path d="M12 13l3.5-3.5"></path><circle cx="12" cy="13" r="1"></circle></svg>
+      </button>
+      <button class="ibtn" onClick="{{ openDone }}" aria-label="Done today">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l1.5 1.5L8 5"></path><path d="M4 12l1.5 1.5L8 11"></path><path d="M4 18l1.5 1.5L8 17"></path><path d="M11 6h9M11 12h9M11 18h9"></path></svg>
+      </button>
+      <button class="ibtn" onClick="{{ openHistory }}" aria-label="Conversation">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"></path></svg>
+      </button>
+      <button class="ibtn" onClick="{{ togglePower }}" aria-label="{{powerAria}}">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6a7.75 7.75 0 1 0 10 0"></path><path d="M12 4v8"></path></svg>
+      </button>
+    </nav>
+  </header>
+
+  <sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+    <button class="toast fade-in" style="top: {{toastTop}}" onClick="{{ openWaiting }}">
+      <span class="dot st-waiting" aria-hidden="true"></span>{{toastText}}
+    </button>
+  </sc-if>
+
+  <main style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: {{mainGap}}; padding: 0 20px; min-height: 0">
+    <button class="orb-btn orb-{{layout}}" onClick="{{ orbPress }}" aria-label="{{orbAria}}">
+      <canvas class="orb-canvas" ref="{{ setCanvas }}" aria-hidden="true"></canvas>
+    </button>
+    <div class="state">{{stateWord}}</div>
+    <sc-if value="{{ isStarting }}" hint-placeholder-val="{{ false }}">
+      <ol class="mono" style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px">
+        <sc-for list="{{ startSteps }}" as="step" hint-placeholder-count="4">
+          <li style="color: {{step.color}}">{{step.text}}</li>
+        </sc-for>
+      </ol>
+    </sc-if>
+    <sc-if value="{{ showLine }}" hint-placeholder-val="{{ true }}">
+      <p class="line line-{{layout}} fade-in" aria-live="polite" style="margin: 0">{{lastJarvis}}</p>
+    </sc-if>
+  </main>
+
+  <footer style="position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: {{footerPad}}">
+    <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+      <div class="dock" style="width: min(620px, 100%)">
+        <label style="flex: 1; min-width: 0; display: flex">
+          <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Message Jarvis</span>
+          <input class="pill-input" value="{{draft}}" onChange="{{ typeDraft }}" onKeyDown="{{ draftKey }}" placeholder="{{inputHint}}" disabled="{{ isNotOn }}">
+        </label>
+        <button class="ibtn" onClick="{{ sendDraft }}" aria-label="Send" disabled="{{ isNotOn }}">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6l-6 6"></path></svg>
+        </button>
+        <button class="ibtn {{muteClass}}" onClick="{{ toggleMute }}" aria-label="{{muteAria}}" aria-pressed="{{ muted }}">
+          <sc-if value="{{ muted }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"></path><path d="M16 9l5 6M21 9l-5 6"></path></svg></sc-if>
+          <sc-if value="{{ notMuted }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"></path><path d="M16 8a5 5 0 0 1 0 8"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg></sc-if>
+        </button>
+        <button class="mic {{micClass}}" onMouseDown="{{ talkStart }}" onMouseUp="{{ talkEnd }}" onMouseLeave="{{ talkCancel }}" onTouchStart="{{ talkStart }}" onTouchEnd="{{ talkEnd }}" onKeyDown="{{ talkKeyDown }}" onKeyUp="{{ talkKeyUp }}" disabled="{{ isNotOn }}" aria-label="Hold to talk" aria-pressed="{{ listening }}">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path></svg>
+        </button>
+      </div>
+      <span class="mono" style="font-size: 11px; color: #6b7c99">{{hintLine}}</span>
+    </sc-if>
+
+    <sc-if value="{{ isPhone }}" hint-placeholder-val="{{ false }}">
+      <sc-if value="{{ keyboardOpen }}" hint-placeholder-val="{{ false }}">
+        <div class="dock fade-in" style="width: 100%">
+          <label style="flex: 1; min-width: 0; display: flex">
+            <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Message Jarvis</span>
+            <input class="pill-input" value="{{draft}}" onChange="{{ typeDraft }}" onKeyDown="{{ draftKey }}" placeholder="{{inputHint}}" disabled="{{ isNotOn }}">
+          </label>
+          <button class="ibtn" onClick="{{ sendDraft }}" aria-label="Send" disabled="{{ isNotOn }}">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6l-6 6"></path></svg>
+          </button>
+        </div>
+      </sc-if>
+      <div style="display: flex; align-items: center; justify-content: center; gap: 36px">
+        <button class="ibtn {{keyboardClass}}" onClick="{{ toggleKeyboard }}" aria-label="Type instead" aria-pressed="{{ keyboardOpen }}">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"></rect><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"></path></svg>
+        </button>
+        <button class="mic mic-big {{micClass}}" onMouseDown="{{ talkStart }}" onMouseUp="{{ talkEnd }}" onMouseLeave="{{ talkCancel }}" onTouchStart="{{ talkStart }}" onTouchEnd="{{ talkEnd }}" onKeyDown="{{ talkKeyDown }}" onKeyUp="{{ talkKeyUp }}" disabled="{{ isNotOn }}" aria-label="Hold to talk" aria-pressed="{{ listening }}">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path></svg>
+        </button>
+        <button class="ibtn {{muteClass}}" onClick="{{ toggleMute }}" aria-label="{{muteAria}}" aria-pressed="{{ muted }}">
+          <sc-if value="{{ muted }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"></path><path d="M16 9l5 6M21 9l-5 6"></path></svg></sc-if>
+          <sc-if value="{{ notMuted }}" hint-placeholder-val="{{ true }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"></path><path d="M16 8a5 5 0 0 1 0 8"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg></sc-if>
+        </button>
+      </div>
+    </sc-if>
+  </footer>
+
+  <sc-if value="{{ hasPanel }}" hint-placeholder-val="{{ false }}">
+    <div class="scrim scrim-{{layout}}">
+      <section class="sheet sheet-{{layout}} fade-in" role="dialog" aria-modal="true" aria-label="{{panelTitle}}" onKeyDown="{{ panelKey }}">
+        <div style="display: flex; align-items: center; gap: 8px">
+          <sc-if value="{{ panelHasBack }}" hint-placeholder-val="{{ false }}">
+            <button class="ibtn" onClick="{{ openSessions }}" aria-label="Back to sessions">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6l6 6"></path></svg>
+            </button>
+          </sc-if>
+          <h2>{{panelTitle}}</h2>
+          <button class="ibtn" onClick="{{ closePanel }}" aria-label="Close">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+          </button>
+        </div>
+
+        <sc-if value="{{ panelIsSessions }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <sc-for list="{{ sessionRows }}" as="s" hint-placeholder-count="5">
+              <button class="row-btn" onClick="{{ s.open }}">
+                <span class="dot {{s.dotClass}}" aria-hidden="true"></span>
+                <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+                  <span style="font-size: 15px; font-weight: 500">{{s.name}}</span>
+                  <span style="font-size: 13px; color: #9fb3cf; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{s.task}}</span>
+                </span>
+                <span class="mono" style="font-size: 11px; color: {{s.statusColor}}; text-align: right">{{s.statusText}}</span>
+              </button>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ panelIsSession }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: 14px">
+            <div style="display: flex; align-items: center; gap: 8px">
+              <span class="dot {{lead.dotClass}}" aria-hidden="true"></span>
+              <span class="mono" style="font-size: 12px; color: {{lead.statusColor}}">{{lead.statusText}}</span>
+              <span class="mono" style="font-size: 12px; color: #7d8fb0">· {{lead.model}}</span>
+            </div>
+            <div class="card">
+              <div class="lbl">Progress</div>
+              <dl style="margin: 10px 0 0; display: grid; grid-template-columns: 74px 1fr; gap: 8px 12px; font-size: 14px; line-height: 1.45">
+                <dt class="mono" style="font-size: 12px; color: #8fa3bf">Goal</dt><dd style="margin: 0">{{lead.goal}}</dd>
+                <dt class="mono" style="font-size: 12px; color: #8fa3bf">Done</dt><dd style="margin: 0">{{lead.done}}</dd>
+                <dt class="mono" style="font-size: 12px; color: #8fa3bf">Next</dt><dd style="margin: 0">{{lead.next}}</dd>
+                <dt class="mono" style="font-size: 12px; color: #8fa3bf">Blocked</dt><dd style="margin: 0">{{lead.blocked}}</dd>
+              </dl>
+            </div>
+            <sc-if value="{{ lead.hasQuestion }}" hint-placeholder-val="{{ false }}">
+              <button class="row-btn" style="border-color: rgba(251,191,36,.45)" onClick="{{ openWaiting }}">
+                <span class="dot st-waiting" aria-hidden="true"></span>
+                <span style="flex: 1; font-size: 14px">{{lead.question}}</span>
+                <span class="mono" style="font-size: 11px; color: #fbbf24">Answer</span>
+              </button>
+            </sc-if>
+            <label>
+              <span class="lbl" style="display: block; margin-bottom: 6px">Message this lead</span>
+              <input class="field" value="{{leadDraft}}" onChange="{{ typeLead }}" onKeyDown="{{ leadKey }}" placeholder="For example: pause after this task">
+            </label>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap">
+              <button class="sbtn sbtn-primary" onClick="{{ sendLead }}">Send to lead</button>
+              <button class="sbtn sbtn-quiet" onClick="{{ toggleLead }}">{{lead.toggleLabel}}</button>
+            </div>
+            <div>
+              <div class="lbl">Recent</div>
+              <ul style="margin: 8px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #b8c6da">
+                <sc-for list="{{ lead.recent }}" as="r" hint-placeholder-count="2"><li>{{r}}</li></sc-for>
+              </ul>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ panelIsWaiting }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <sc-if value="{{ noQuestions }}" hint-placeholder-val="{{ false }}">
+              <p style="margin: 0; font-size: 15px; color: #9fb3cf">Nothing needs you. Jarvis will tell you when something does.</p>
+            </sc-if>
+            <sc-for list="{{ questionCards }}" as="q" hint-placeholder-count="2">
+              <div class="card" style="display: flex; flex-direction: column; gap: 10px; border-color: rgba(251,191,36,.3)">
+                <div class="mono" style="font-size: 12px; color: #fbbf24">{{q.from}}</div>
+                <p style="margin: 0; font-size: 15px; line-height: 1.45">{{q.text}}</p>
+                <sc-if value="{{ q.isApprove }}" hint-placeholder-val="{{ true }}">
+                  <div style="display: flex; gap: 8px; flex-wrap: wrap">
+                    <button class="sbtn sbtn-primary" onClick="{{ q.approve }}">{{q.yesLabel}}</button>
+                    <button class="sbtn sbtn-quiet" onClick="{{ q.decline }}">Not now</button>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ q.isAnswer }}" hint-placeholder-val="{{ false }}">
+                  <div style="display: flex; gap: 8px; align-items: flex-end">
+                    <label style="flex: 1; min-width: 0">
+                      <span class="lbl" style="display: block; margin-bottom: 6px">Your answer</span>
+                      <input class="field" value="{{q.draft}}" onChange="{{ q.type }}" onKeyDown="{{ q.key }}" placeholder="{{q.hint}}">
+                    </label>
+                    <button class="sbtn sbtn-primary" onClick="{{ q.send }}">Send</button>
+                  </div>
+                </sc-if>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ panelIsLimits }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: 16px">
+            <sc-for list="{{ limits }}" as="l" hint-placeholder-count="2">
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: baseline">
+                  <span style="font-size: 15px">{{l.name}}</span>
+                  <span class="mono" style="font-size: 13px; color: {{l.color}}">{{l.pct}}%</span>
+                </div>
+                <div class="bar" style="margin-top: 8px" aria-hidden="true"><div style="height: 6px; border-radius: 3px; width: {{l.width}}; background: {{l.color}}"></div></div>
+                <div class="mono" style="font-size: 11px; color: #7d8fb0; margin-top: 6px">Resets {{l.reset}}</div>
+              </div>
+            </sc-for>
+            <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #9fb3cf">Above {{guardPct}}% Jarvis starts no new workers and tells you. Prompt cache: {{cacheText}}. Sample values.</p>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ panelIsDone }}" hint-placeholder-val="{{ false }}">
+          <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px">
+            <sc-for list="{{ doneToday }}" as="d" hint-placeholder-count="3">
+              <li class="card" style="display: flex; gap: 12px; font-size: 14px"><span class="mono" style="font-size: 12px; color: #7d8fb0">{{d.time}}</span><span>{{d.text}}</span></li>
+            </sc-for>
+          </ul>
+        </sc-if>
+
+        <sc-if value="{{ panelIsHistory }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <sc-if value="{{ noHistory }}" hint-placeholder-val="{{ false }}">
+              <p style="margin: 0; font-size: 15px; color: #9fb3cf">No conversation yet.</p>
+            </sc-if>
+            <sc-for list="{{ history }}" as="h" hint-placeholder-count="3">
+              <div style="display: flex; flex-direction: column; gap: 2px; align-items: {{h.align}}">
+                <span class="mono" style="font-size: 10px; letter-spacing: .14em; color: #7d8fb0">{{h.who}}</span>
+                <span style="max-width: 85%; padding: 10px 14px; border-radius: 14px; font-size: 14px; line-height: 1.45; background: {{h.bg}}">{{h.text}}</span>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+      </section>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"layout":{"editor":"enum","options":["desktop","phone"],"default":"desktop","section":"Demo"},"startOn":{"editor":"boolean","default":false,"section":"Demo"},"guardPct":{"editor":"range","default":80,"min":50,"max":95,"step":5,"unit":"%","section":"Demo"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var on = !!props.startOn;
+    this.state = {
+      phase: on ? 'on' : 'off',
+      step: 0,
+      voice: 'idle',
+      muted: false,
+      keyboard: false,
+      draft: '',
+      leadDraft: '',
+      panel: null,
+      openId: null,
+      toast: null,
+      log: on ? [{ who: 'Jarvis', text: 'Good evening. Two leads are working and two questions are waiting for you.' }] : [],
+      answers: {},
+      sessions: [
+        { id: 'director', name: 'Jarvis Director', model: 'Fable', status: 'idle', task: 'Watching 4 leads; wakes only when one changes.', goal: 'Keep every project moving; ask you only for listed items.', done: 'Started 4 leads, answered 6 routine questions.', next: 'Wait for the music player review.', blocked: 'Nothing.', recent: ['Answered: run the tests again before merging', 'Woke on the recipe site: waiting for you'] },
+        { id: 'recipes', name: 'Recipe site', model: 'Opus', status: 'waiting', task: 'Search redesign finished; checks pass.', goal: 'Search page redesign.', done: 'Layout, filters, tests.', next: 'Push the branch, then restart the app task.', blocked: 'Needs you: pushing to GitHub.', question: 'Push branch search-redesign to GitHub?', recent: ['Reviewer found 0 blockers', 'Test runner: all passing'] },
+        { id: 'music', name: 'Music player', model: 'Sonnet', status: 'working', task: 'Playlist view: task 3 of 5.', goal: 'Playlist editing.', done: 'Tasks 1 and 2 merged.', next: 'Task 3: drag to reorder.', blocked: 'Nothing.', recent: ['Builder started task 3', 'Task 2 passed review'] },
+        { id: 'garden', name: 'Garden planner', model: 'Sonnet', status: 'waiting', task: 'Phase 3 plan drafted; one choice open.', goal: 'Phase 3: planting reminders.', done: 'Plan and data model drafted.', next: 'Split the plan into tasks.', blocked: 'Needs you: the reminder lead time.', question: 'How many days ahead should reminders go out: 3 or 7?', recent: ['Plan written to docs/plan.md'] },
+        { id: 'agentws', name: 'Example app', model: 'Sonnet', status: 'done', task: 'Diff viewer fix merged.', goal: 'Phase 4 polish.', done: 'Diff viewer fix merged; checks pass.', next: 'Nothing queued.', blocked: 'Nothing.', recent: ['Merged into main', 'Checks passed'] }
+      ],
+      questions: [
+        { id: 'q1', session: 'recipes', from: 'Recipe site', text: 'Push branch search-redesign to GitHub? Checks pass and the reviewer found no blockers.', kind: 'approve', yes: 'Push it' },
+        { id: 'q2', session: 'garden', from: 'Garden planner', text: 'How many days ahead should reminders go out: 3 or 7?', kind: 'answer', hint: 'For example: 7' }
+      ],
+      done: [
+        { time: '17:42', text: 'Example app: diff viewer fix merged' },
+        { time: '16:10', text: 'Music player: playlist tasks 1 and 2 merged' },
+        { time: '14:55', text: 'Recipe site: search tests all passing' }
+      ]
+    };
+    this.timers = [];
+    this.level = 0;
+    this.p = { r: 0.06, c: 1, glow: 0.15, spin: 0.08, jitter: 0, rings: 0, dust: 0.25 };
+    this.setCanvas = this.setCanvas.bind(this);
+    this.frame = this.frame.bind(this);
+    this.particles = this.makeParticles(1300);
+  }
+
+  makeParticles(n) {
+    var out = [];
+    var golden = Math.PI * (3 - Math.sqrt(5));
+    for (var i = 0; i < n; i++) {
+      var kind = i % 10 < 7 ? 0 : (i % 10 < 9 ? 1 : 2);
+      var y = 1 - (i / (n - 1)) * 2;
+      var rad = Math.sqrt(1 - y * y);
+      var th = golden * i;
+      out.push({
+        kind: kind,
+        x: Math.cos(th) * rad, y: y, z: Math.sin(th) * rad,
+        ring: i % 3, ang: Math.random() * Math.PI * 2,
+        rnd: Math.pow(Math.random(), 2.2), far: 1.25 + Math.random() * 1.1,
+        ph: Math.random() * Math.PI * 2, sz: 0.6 + Math.random() * 1.2
+      });
+    }
+    return out;
+  }
+
+  setCanvas(el) { this.canvas = el; }
+
+  componentDidMount() {
+    this.reduce = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.raf = requestAnimationFrame(this.frame);
+  }
+
+  componentWillUnmount() {
+    cancelAnimationFrame(this.raf);
+    this.timers.forEach(function (t) { clearTimeout(t); });
+  }
+
+  target() {
+    var st = this.state;
+    if (st.phase === 'off') return { r: 0.05, c: 1, glow: 0.12, spin: 0.05, jitter: 0, rings: 0, dust: 0.18 };
+    if (st.phase === 'starting') return { r: 0.12 + st.step * 0.1, c: 1 - st.step * 0.25, glow: 0.4 + st.step * 0.1, spin: 0.5, jitter: 0.1, rings: st.step * 0.25, dust: 0.5 };
+    var v = st.voice;
+    var L = this.level;
+    if (v === 'speaking') return { r: 0.5 + L * 0.22, c: 0, glow: 0.55 + L * 0.45, spin: 0.35, jitter: 0.25 + L * 0.6, rings: 1, dust: 0.8 };
+    if (v === 'listening') return { r: 0.42 + L * 0.12, c: 0.15, glow: 0.45 + L * 0.3, spin: 0.2, jitter: 0.1 + L * 0.3, rings: 0.7, dust: 0.65 };
+    if (v === 'thinking') return { r: 0.32, c: 0.35, glow: 0.5, spin: 1.4, jitter: 0.15, rings: 0.5, dust: 0.6 };
+    return { r: 0.17, c: 1, glow: 0.42, spin: 0.12, jitter: 0.05, rings: 0, dust: 0.55 };
+  }
+
+  frame(now) {
+    this.raf = requestAnimationFrame(this.frame);
+    var cv = this.canvas;
+    if (!cv) return;
+    var t = now / 1000;
+    var v = this.state.voice;
+    if (this.state.phase === 'on' && (v === 'speaking' || v === 'listening')) {
+      var base = v === 'speaking' ? 0.55 : 0.35;
+      var raw = base + 0.35 * Math.sin(t * 9.3) * Math.sin(t * 2.1) + 0.2 * Math.sin(t * 17.7);
+      this.level += (Math.max(0, Math.min(1, raw)) - this.level) * 0.3;
+    } else {
+      this.level *= 0.9;
+    }
+    var tg = this.target();
+    var p = this.p;
+    var k = this.reduce ? 0.2 : 0.06;
+    for (var key in tg) p[key] += (tg[key] - p[key]) * k;
+
+    var rect = cv.getBoundingClientRect();
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    var w = Math.max(1, Math.round(rect.width * dpr));
+    var h = Math.max(1, Math.round(rect.height * dpr));
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    var ctx = cv.getContext('2d');
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.clearRect(0, 0, w, h);
+    var cx = w / 2, cy = h / 2;
+    var R = Math.min(w, h) * 0.5;
+    var spin = this.reduce ? 0.03 : p.spin;
+    var ay = t * spin, ax = 0.42 + Math.sin(t * 0.21) * 0.12;
+    var cyA = Math.cos(ay), syA = Math.sin(ay), cxA = Math.cos(ax), sxA = Math.sin(ax);
+
+    var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * (0.18 + p.r * 0.7));
+    g.addColorStop(0, 'rgba(220,245,255,' + (0.5 * p.glow).toFixed(3) + ')');
+    g.addColorStop(0.35, 'rgba(56,189,248,' + (0.22 * p.glow).toFixed(3) + ')');
+    g.addColorStop(1, 'rgba(56,189,248,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.globalCompositeOperation = 'lighter';
+    var parts = this.particles;
+    for (var i = 0; i < parts.length; i++) {
+      var q = parts[i];
+      var px, py, pz, alpha;
+      var wob = 1 + p.jitter * 0.18 * Math.sin(t * 6 + q.ph * 3);
+      if (q.kind === 0) {
+        var rr = p.r * (p.c * (0.15 + q.rnd * 0.85) + (1 - p.c)) * wob;
+        px = q.x * rr; py = q.y * rr; pz = q.z * rr;
+        alpha = 0.35 + 0.55 * p.glow;
+      } else if (q.kind === 1) {
+        var a = q.ang + t * (0.25 + q.ring * 0.12);
+        var rr2 = p.r * 1.18 * wob;
+        var rx = Math.cos(a) * rr2, ry = Math.sin(a) * rr2 * 0.08;
+        var tilt = q.ring * 1.05;
+        px = rx * Math.cos(tilt) - ry * Math.sin(tilt); py = rx * Math.sin(tilt) * 0.55 + ry; pz = Math.sin(a) * rr2;
+        alpha = p.rings * 0.8;
+      } else {
+        var drift = t * 0.05 + q.ph;
+        var fr = q.far * (0.35 + p.r * 0.9);
+        px = q.x * fr + Math.sin(drift) * 0.02; py = q.y * fr; pz = q.z * fr;
+        alpha = p.dust * 0.35 * (0.5 + 0.5 * Math.sin(t * 0.8 + q.ph));
+      }
+      if (alpha < 0.02) continue;
+      var x1 = px * cyA + pz * syA;
+      var z1 = -px * syA + pz * cyA;
+      var y1 = py * cxA - z1 * sxA;
+      var z2 = py * sxA + z1 * cxA;
+      var persp = 1 / (1.9 - z2 * 0.6);
+      var sx = cx + x1 * R * persp * 1.6;
+      var sy = cy + y1 * R * persp * 1.6;
+      var depth = 0.55 + 0.45 * (z2 + 1) / 2;
+      var size = q.sz * dpr * persp * 1.5;
+      ctx.fillStyle = 'rgba(' + (q.kind === 2 ? '165,180,252' : '125,211,252') + ',' + Math.min(1, alpha * depth).toFixed(3) + ')';
+      ctx.fillRect(sx - size / 2, sy - size / 2, size, size);
+    }
+  }
+
+  later(ms, fn) { this.timers.push(setTimeout(fn, ms)); }
+
+  timeNow() {
+    var d = new Date();
+    var p2 = function (n) { return (n < 10 ? '0' : '') + n; };
+    return p2(d.getHours()) + ':' + p2(d.getMinutes());
+  }
+
+  addLog(who, text) { this.setState({ log: this.state.log.concat([{ who: who, text: text }]).slice(-20) }); }
+
+  addDone(text) { this.setState({ done: [{ time: this.timeNow(), text: text }].concat(this.state.done) }); }
+
+  setSession(id, patch) {
+    this.setState({ sessions: this.state.sessions.map(function (s) { return s.id === id ? Object.assign({}, s, patch) : s; }) });
+  }
+
+  jarvisSays(text) {
+    var self = this;
+    this.setState({ voice: 'thinking' });
+    this.later(1100, function () {
+      self.addLog('Jarvis', text);
+      if (self.state.muted) { self.setState({ voice: 'idle' }); return; }
+      self.setState({ voice: 'speaking' });
+      self.later(Math.min(6500, 1000 + text.length * 50), function () {
+        if (self.state.voice === 'speaking') self.setState({ voice: 'idle' });
+      });
+    });
+  }
+
+  replyTo(text) {
+    var t = text.toLowerCase();
+    var waiting = this.state.questions.length;
+    var working = this.state.sessions.filter(function (s) { return s.status === 'working'; }).map(function (s) { return s.name; });
+    if (/need|waiting|question/.test(t)) return waiting ? waiting + (waiting === 1 ? ' thing needs' : ' things need') + ' you. Tap the bell to see them.' : 'Nothing needs you right now.';
+    if (/status|how|update|going/.test(t)) return (working.length ? working.join(' and ') + (working.length === 1 ? ' is' : ' are') + ' working. ' : 'No lead is working. ') + (waiting ? waiting + ' waiting for you.' : 'Nothing is waiting for you.');
+    if (/limit|usage|budget|token/.test(t)) return 'The five-hour window is at 34% and the week at 41%. I stop starting workers above ' + (this.props.guardPct ?? 80) + '%.';
+    if (/pause|stop/.test(t)) return 'I will tell each lead to pause after its current task.';
+    if (/new project|start a project/.test(t)) return 'Where should it live? I suggest your projects folder. Creating the GitHub repo stays with you.';
+    return 'Noted. I will pass that to the right lead and tell you when it is done.';
+  }
+
+  send(text) {
+    var clean = (text || '').trim();
+    if (!clean || this.state.phase !== 'on') return;
+    this.addLog('You', clean);
+    this.jarvisSays(this.replyTo(clean));
+  }
+
+  resolveQuestion(q, verdict) {
+    var self = this;
+    this.setState({ questions: this.state.questions.filter(function (x) { return x.id !== q.id; }) });
+    var s = this.state.sessions.find(function (x) { return x.id === q.session; });
+    if (verdict === 'yes') {
+      this.setSession(q.session, { status: 'working', task: 'Pushing search-redesign.', blocked: 'Nothing.', question: null });
+      this.later(3500, function () {
+        self.setSession(q.session, { status: 'done', task: 'Branch pushed. Restart the app task to see it.' });
+        self.addDone('Recipe site: search-redesign pushed');
+      });
+      this.jarvisSays('Done. The recipe site lead is pushing the branch now.');
+    } else if (verdict === 'no') {
+      this.setSession(q.session, { status: 'idle', task: 'Held: you said not now.', question: null });
+      this.jarvisSays('Understood. ' + (s ? s.name : 'That lead') + ' will hold.');
+    } else {
+      this.setSession(q.session, { status: 'working', task: 'Splitting Phase 3 into tasks, reminders ' + verdict + ' days ahead.', blocked: 'Nothing.', question: null });
+      this.jarvisSays('Got it: ' + verdict + '. ' + (s ? s.name : 'The lead') + ' is carrying on.');
+    }
+    if (this.state.questions.length <= 1) this.setState({ toast: null });
+  }
+
+  start() {
+    var self = this;
+    this.setState({ phase: 'starting', step: 0, panel: null });
+    [1, 2, 3].forEach(function (n) { self.later(n * 1000, function () { self.setState({ step: n }); }); });
+    this.later(4000, function () {
+      self.setState({ phase: 'on', log: [] });
+      self.jarvisSays('Good evening. Two leads are working and ' + self.state.questions.length + ' questions are waiting for you.');
+      self.later(9000, function () { if (self.state.questions.length && self.state.phase === 'on') self.setState({ toast: 'Garden planner needs an answer' }); });
+    });
+  }
+
+  sendToLead() {
+    var st = this.state;
+    var open = st.sessions.find(function (s) { return s.id === st.openId; });
+    var text = (st.leadDraft || '').trim();
+    if (!open || !text || st.phase !== 'on') return;
+    this.setSession(open.id, { recent: ['You: ' + text].concat(open.recent || []) });
+    this.setState({ leadDraft: '' });
+    this.addLog('You', 'To ' + open.name + ': ' + text);
+    this.jarvisSays('Passed to ' + open.name + '.');
+  }
+
+  renderVals() {
+    var self = this;
+    var st = this.state;
+    var layout = this.props.layout === 'phone' ? 'phone' : 'desktop';
+    var phone = layout === 'phone';
+    var on = st.phase === 'on';
+    var voice = on ? st.voice : 'idle';
+    var guard = this.props.guardPct ?? 80;
+    var meta = function (s) {
+      if (!on) return { dot: 'st-off', text: 'Not running', color: '#7d8fb0' };
+      return ({
+        working: { dot: 'st-working', text: 'Working', color: '#7dd3fc' },
+        waiting: { dot: 'st-waiting', text: 'Waiting for you', color: '#fbbf24' },
+        done: { dot: 'st-done', text: 'Done', color: '#4ade80' },
+        idle: { dot: 'st-idle', text: 'Idle', color: '#94a3b8' }
+      })[s.status];
+    };
+    var words = { idle: 'LISTENING FOR YOU', listening: 'LISTENING', thinking: 'THINKING', speaking: 'SPEAKING' };
+    var last = st.log.filter(function (l) { return l.who === 'Jarvis'; }).slice(-1)[0];
+    var steps = ['Starting the Director on Fable', 'Connecting Remote Control as Jarvis', 'Reading each lead’s progress', 'Ready'];
+    var lead = st.sessions.find(function (s) { return s.id === st.openId; });
+    var titles = { sessions: 'Sessions', session: lead ? lead.name : '', waiting: 'Waiting for you', limits: 'Plan limits', done: 'Done today', history: 'Conversation' };
+    var talkStart = function (e) { if (e && e.cancelable && e.type === 'touchstart') e.preventDefault(); if (self.state.phase === 'on') self.setState({ voice: 'listening' }); };
+    var talkEnd = function () { if (self.state.voice !== 'listening') return; self.setState({ voice: 'idle' }); self.send('What needs me right now?'); };
+    var openPanel = function (name) { return function () { self.setState({ panel: name, toast: name === 'waiting' ? null : self.state.toast }); }; };
+    var waitingCount = on ? st.questions.length : 0;
+
+    return {
+      layout: layout,
+      isDesktop: !phone,
+      isPhone: phone,
+      headerPad: phone ? '14px 12px 0 18px' : '22px 28px 0 32px',
+      footerPad: phone ? '10px 18px 30px' : '0 24px 32px',
+      mainGap: phone ? '14px' : '18px',
+      toastTop: phone ? '70px' : '84px',
+      remoteDot: on ? 'st-done' : 'st-off',
+      remoteShort: on ? 'Remote on' : 'Off',
+      isOn: on,
+      isNotOn: !on,
+      isStarting: st.phase === 'starting',
+      setCanvas: this.setCanvas,
+      orbAria: st.phase === 'off' ? 'Start Jarvis' : (voice === 'listening' ? 'Stop listening and send' : 'Tap to talk'),
+      orbPress: function () {
+        if (self.state.phase === 'off') return self.start();
+        if (self.state.phase !== 'on') return;
+        if (self.state.voice === 'listening') return talkEnd();
+        self.setState({ voice: 'listening' });
+      },
+      stateWord: st.phase === 'off' ? 'TAP THE ORB TO START' : (st.phase === 'starting' ? 'STARTING' : words[voice]),
+      startSteps: steps.map(function (text, i) {
+        var ok = i < st.step || (i === steps.length - 1 && st.step === steps.length - 1);
+        return { text: text, color: ok ? '#86efac' : (i === st.step ? '#7dd3fc' : '#4b5876') };
+      }),
+      showLine: on && !!last,
+      lastJarvis: last ? last.text : '',
+      hasToast: on && !!st.toast && !st.panel,
+      toastText: st.toast || '',
+      hasWaiting: waitingCount > 0,
+      waitingCount: waitingCount,
+      waitingAria: 'Waiting for you, ' + waitingCount,
+      powerAria: st.phase === 'off' ? 'Start Jarvis' : 'Stop Jarvis',
+      togglePower: function () {
+        if (self.state.phase === 'off') return self.start();
+        self.setState({ phase: 'off', voice: 'idle', panel: null, toast: null });
+      },
+      openSessions: openPanel('sessions'),
+      openWaiting: openPanel('waiting'),
+      openLimits: openPanel('limits'),
+      openDone: openPanel('done'),
+      openHistory: openPanel('history'),
+      closePanel: function () { self.setState({ panel: null }); },
+      panelKey: function (e) { if (e.key === 'Escape') self.setState({ panel: null }); },
+      hasPanel: !!st.panel,
+      panelTitle: titles[st.panel] || '',
+      panelHasBack: st.panel === 'session',
+      panelIsSessions: st.panel === 'sessions',
+      panelIsSession: st.panel === 'session' && !!lead,
+      panelIsWaiting: st.panel === 'waiting',
+      panelIsLimits: st.panel === 'limits',
+      panelIsDone: st.panel === 'done',
+      panelIsHistory: st.panel === 'history',
+      sessionRows: st.sessions.map(function (s) {
+        var m = meta(s);
+        return { name: s.name, task: on ? s.task : 'Starts when Jarvis starts.', dotClass: m.dot, statusText: m.text, statusColor: m.color, open: function () { self.setState({ panel: 'session', openId: s.id, leadDraft: '' }); } };
+      }),
+      lead: lead ? Object.assign({}, lead, {
+        dotClass: meta(lead).dot, statusText: meta(lead).text, statusColor: meta(lead).color,
+        hasQuestion: on && lead.status === 'waiting' && !!lead.question,
+        toggleLabel: !on || lead.status === 'idle' ? 'Wake this lead' : 'Pause this lead'
+      }) : { recent: [] },
+      leadDraft: st.leadDraft,
+      typeLead: function (e) { self.setState({ leadDraft: e.target.value }); },
+      leadKey: function (e) { if (e.key === 'Enter') self.sendToLead(); },
+      sendLead: function () { self.sendToLead(); },
+      toggleLead: function () {
+        if (!lead || !on) return;
+        var pause = lead.status !== 'idle';
+        self.setSession(lead.id, { status: pause ? 'idle' : 'working', task: pause ? 'Paused by you.' : 'Woken by you; reading its progress file.' });
+        self.jarvisSays(lead.name + (pause ? ' will pause after its current step.' : ' is awake again.'));
+      },
+      noQuestions: !on || st.questions.length === 0,
+      questionCards: (on ? st.questions : []).map(function (q) {
+        var draft = st.answers[q.id] || '';
+        var submit = function () { if (draft.trim()) self.resolveQuestion(q, draft.trim()); };
+        return {
+          from: q.from, text: q.text, yesLabel: q.yes || 'Yes', hint: q.hint || '', draft: draft,
+          isApprove: q.kind === 'approve', isAnswer: q.kind === 'answer',
+          approve: function () { self.resolveQuestion(q, 'yes'); },
+          decline: function () { self.resolveQuestion(q, 'no'); },
+          type: function (e) { var a = Object.assign({}, self.state.answers); a[q.id] = e.target.value; self.setState({ answers: a }); },
+          key: function (e) { if (e.key === 'Enter') submit(); },
+          send: submit
+        };
+      }),
+      limits: [{ name: '5-hour window', pct: 34, reset: '22:30' }, { name: 'Weekly', pct: 41, reset: 'Monday 09:00' }].map(function (l) {
+        return Object.assign({}, l, { width: l.pct + '%', color: l.pct >= guard ? '#fbbf24' : '#7dd3fc' });
+      }),
+      guardPct: guard,
+      cacheText: on ? 'warm, keep-warm in 50 min' : 'cold',
+      doneToday: st.done,
+      noHistory: st.log.length === 0,
+      history: st.log.slice().reverse().map(function (l) {
+        var mine = l.who === 'You';
+        return { who: mine ? 'YOU' : 'JARVIS', text: l.text, align: mine ? 'flex-end' : 'flex-start', bg: mine ? 'rgba(125,211,252,.14)' : 'rgba(255,255,255,.05)' };
+      }),
+      draft: st.draft,
+      inputHint: on ? 'Ask Jarvis anything' : 'Start Jarvis first',
+      hintLine: on ? 'Hold the mic, or tap the orb, to talk' : 'Tap the orb to start Jarvis',
+      typeDraft: function (e) { self.setState({ draft: e.target.value }); },
+      draftKey: function (e) { if (e.key === 'Enter') { self.send(self.state.draft); self.setState({ draft: '' }); } },
+      sendDraft: function () { self.send(self.state.draft); self.setState({ draft: '' }); },
+      keyboardOpen: st.keyboard,
+      keyboardClass: st.keyboard ? 'ibtn-on' : '',
+      toggleKeyboard: function () { self.setState({ keyboard: !self.state.keyboard }); },
+      listening: voice === 'listening',
+      micClass: voice === 'listening' ? 'mic-on' : '',
+      talkStart: talkStart,
+      talkEnd: talkEnd,
+      talkCancel: function () { if (self.state.voice === 'listening') self.setState({ voice: 'idle' }); },
+      talkKeyDown: function (e) { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); talkStart(); } },
+      talkKeyUp: function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); talkEnd(); } },
+      muted: st.muted,
+      notMuted: !st.muted,
+      muteAria: st.muted ? 'Unmute Jarvis' : 'Mute Jarvis',
+      muteClass: st.muted ? 'ibtn-on' : '',
+      toggleMute: function () { self.setState({ muted: !self.state.muted, voice: self.state.voice === 'speaking' ? 'idle' : self.state.voice }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

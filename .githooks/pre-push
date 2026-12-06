@@ -1,0 +1,16 @@
+#!/bin/sh
+# Runs before every push. Checks every commit being pushed for credentials, which catches what
+# pre-commit cannot: a rebase (which never runs pre-commit) and a commit made with --no-verify.
+# It runs only the credential check; run `npm run check` yourself before pushing.
+hook=".claude/hooks/check_secrets.py"
+if command -v py >/dev/null 2>&1; then
+  py -3 "$hook" --pushed || exit 1
+elif command -v python3 >/dev/null 2>&1; then
+  python3 "$hook" --pushed || exit 1
+else
+  echo "pre-push: Python 3 is needed to check this push for credentials." >&2
+  exit 1
+fi
+
+# Nothing personal may leave this machine either (scripts/check-personal.mjs).
+node scripts/check-personal.mjs || exit 1

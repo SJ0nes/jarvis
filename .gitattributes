@@ -1,0 +1,22 @@
+# Store and check out text files with LF, so shell hooks run in every worktree and clone.
+* text=auto eol=lf
+*.png binary
+*.ico binary
+
+# Left out of the public export (personal notes and spike scripts).
+spikes/** export-ignore
+docs/voice-tiers.md export-ignore
+docs/turn-taking.md export-ignore
+# Attack review with open guard holes: kept in the private repo only.
+docs/guard-record.md export-ignore
+
+# Third-party skills, left out of the public export until their licence is confirmed.
+.claude/skills/MATT-POCOCK-SKILLS.md export-ignore
+.claude/skills/grill-me export-ignore
+.claude/skills/grilling export-ignore
+.claude/skills/handoff export-ignore
+.claude/skills/implement-spec export-ignore
+.claude/skills/retro export-ignore
+.claude/skills/tdd export-ignore
+.claude/skills/to-tickets export-ignore
+.claude/skills/writing-for-agents export-ignore

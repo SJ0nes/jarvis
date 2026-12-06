@@ -1,0 +1,35 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "h=\".claude/hooks/check_secrets.py\"; d=\"$CLAUDE_PROJECT_DIR\"; [ -f \"$d/$h\" ] || d=\"$(git rev-parse --show-toplevel 2>/dev/null)\"; if command -v py >/dev/null 2>&1; then py -3 \"$d/$h\"; else python3 \"$d/$h\"; fi || { s=$?; [ \"$s\" -eq 2 ] || echo \"The secrets hook could not run (exit $s). Install Python 3.10 or newer.\" >&2; exit 2; }",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "h=\".claude/hooks/lint_edited.py\"; d=\"$CLAUDE_PROJECT_DIR\"; [ -f \"$d/$h\" ] || d=\"$(git rev-parse --show-toplevel 2>/dev/null)\"; if command -v py >/dev/null 2>&1; then py -3 \"$d/$h\"; else python3 \"$d/$h\"; fi",
+            "timeout": 40
+          }
+        ]
+      }
+    ]
+  },
+  "enabledPlugins": {
+    "caveman@caveman": false,
+    "superpowers@claude-plugins-official": false,
+    "typescript-lsp@claude-plugins-official": true,
+    "obsidian@obsidian-skills": true,
+    "impeccable@impeccable": true
+  }
+}

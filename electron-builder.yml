@@ -1,0 +1,40 @@
+# The Windows installer: `npm run dist`. Unsigned, never published.
+appId: app.jarvis.director
+productName: Jarvis
+directories:
+  output: dist
+  buildResources: build
+# Not packed: the app hands its own files to the system `node` (hooks) and to Python, which cannot read inside an asar.
+asar: false
+# node-pty and koffi ship prebuilt Node-API binaries, so nothing is compiled against Electron.
+npmRebuild: false
+publish: null
+# What the app reads at run time, beside the production node_modules that electron-builder adds by itself.
+files:
+  - package.json
+  - out/**/*
+  - director/**/*
+  - hooks/**/*
+  - map.example/**/*
+  - voice/*.py
+  - voice/requirements*.txt
+  - voice/*.ps1
+  - LICENSE
+  - README.md
+  - docs/setup.md
+  - docs/customise.md
+  - docs/discord.md
+  - build/icon.png
+  - build/icon.ico
+  - '!**/__pycache__/**'
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch: [x64]
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: false
+  allowToChangeInstallationDirectory: true
+  artifactName: Jarvis-Setup-${version}.${ext}
